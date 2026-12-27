@@ -1,0 +1,641 @@
+/* ============================================================================
+   ESTÉTICA DE VENTANA NAVIDEÑA — AURORAS, FOQUITOS Y NIEVE
+   ============================================================================ */
+
+:root {
+  --sky-top: #040814;
+  --sky-mid: #081326;
+  --sky-bottom: #0d1d33;
+
+  --glass-bg: rgba(9, 17, 34, 0.58);
+  --glass-border: rgba(214, 236, 255, 0.22);
+
+  --text-primary: #f2f7ff;
+  --text-muted: rgba(210, 226, 248, 0.68);
+
+  --aurora-green: rgba(62, 232, 181, 0.28);
+  --aurora-cyan: rgba(74, 198, 255, 0.22);
+  --aurora-violet: rgba(164, 118, 255, 0.2);
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--sky-top);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ============================================================================
+   CIELO NOCTURNO Y AURORAS BOREALES (ARRIBA)
+   ============================================================================ */
+
+.winter-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 0%,
+    var(--sky-mid) 52%,
+    var(--sky-bottom) 100%
+  );
+}
+
+.aurora {
+  position: absolute;
+  top: -18%;
+  left: -15%;
+  width: 130%;
+  height: 62%;
+  filter: blur(52px);
+  opacity: 0.85;
+  transform-origin: center top;
+  mix-blend-mode: screen;
+}
+
+.aurora-1 {
+  background: radial-gradient(
+    ellipse 55% 48% at 28% 36%,
+    var(--aurora-green) 0%,
+    rgba(62, 232, 181, 0.08) 48%,
+    transparent 74%
+  );
+  animation: aurora-drift-1 16s ease-in-out infinite alternate;
+}
+
+.aurora-2 {
+  background: radial-gradient(
+    ellipse 52% 45% at 70% 30%,
+    var(--aurora-cyan) 0%,
+    rgba(74, 198, 255, 0.08) 50%,
+    transparent 74%
+  );
+  animation: aurora-drift-2 20s ease-in-out infinite alternate;
+}
+
+.aurora-3 {
+  background: radial-gradient(
+    ellipse 48% 42% at 50% 24%,
+    var(--aurora-violet) 0%,
+    transparent 70%
+  );
+  animation: aurora-drift-3 24s ease-in-out infinite alternate;
+}
+
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   FOQUITOS DE NAVIDAD (ARRIBA)
+   ============================================================================ */
+
+.fairy-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lights-wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 54px;
+}
+
+.bulb-wrap {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bulb-socket {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px 2px 1px 1px;
+  background: #1f2838;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.bulb {
+  width: 12px;
+  height: 16px;
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  background: var(--bulb-color, #ffd86b);
+  box-shadow:
+    0 0 10px var(--bulb-color, #ffd86b),
+    0 0 24px var(--bulb-glow, rgba(255, 216, 107, 0.72));
+  animation: bulb-twinkle var(--twinkle-duration, 2.4s) ease-in-out
+    var(--twinkle-delay, 0s) infinite alternate;
+}
+
+/* ============================================================================
+   MARCO DE VENTANA NAVIDEÑA + ESCARCHA
+   ============================================================================ */
+
+.window-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  border: 10px solid rgba(18, 28, 48, 0.72);
+  box-shadow:
+    inset 0 0 0 2px rgba(210, 234, 255, 0.16),
+    inset 0 0 70px rgba(196, 228, 255, 0.12);
+}
+
+.window-mullion {
+  position: absolute;
+  background: rgba(200, 224, 255, 0.08);
+  backdrop-filter: blur(2px);
+}
+
+.window-mullion-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+}
+
+.window-mullion-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+}
+
+/* ============================================================================
+   NIEVE ACUMULADA ABAJO
+   ============================================================================ */
+
+.snow-ground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(82px, 14vh, 145px);
+  z-index: 8;
+  pointer-events: none;
+}
+
+.snow-hills {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.snow-hill-back {
+  fill: rgba(214, 232, 252, 0.48);
+}
+
+.snow-hill-front {
+  fill: #e8f2ff;
+  filter: drop-shadow(0 -6px 18px rgba(200, 230, 255, 0.35));
+}
+
+/* ============================================================================
+   ESCENARIOS PRINCIPALES (VIDEO INICIAL Y GALERÍA DE 2 IMÁGENES)
+   ============================================================================ */
+
+.stage {
+  position: relative;
+  z-index: 20;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 78px 20px clamp(95px, 15vh, 150px);
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.6s var(--ease-smooth),
+    transform 0.6s var(--ease-smooth);
+}
+
+.stage.is-leaving {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.video-shell {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.glass-frame {
+  width: 100%;
+  padding: 12px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.62),
+    0 0 36px rgba(130, 210, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.video-frame {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.main-video {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: #000;
+  object-fit: contain;
+}
+
+.media-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  border: 1px dashed rgba(210, 232, 255, 0.28);
+  background: rgba(6, 12, 26, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 8px;
+}
+
+.placeholder-icon {
+  font-size: 2rem;
+}
+
+.placeholder-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--text-primary);
+}
+
+.placeholder-path {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.festive-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 242, 255, 0.42);
+  background: linear-gradient(
+    135deg,
+    rgba(62, 232, 181, 0.2),
+    rgba(74, 198, 255, 0.22)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 26px rgba(96, 224, 210, 0.2);
+  transition:
+    transform 0.28s var(--ease-smooth),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.festive-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(240, 248, 255, 0.72);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.5),
+    0 0 34px rgba(120, 235, 220, 0.34);
+}
+
+.festive-btn:active {
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   PANTALLA 2: DOS IMÁGENES
+   ============================================================================ */
+
+.gallery-shell {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.gallery-actions {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.images-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.image-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.image-frame {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(6, 12, 26, 0.72);
+  cursor: zoom-in;
+  transition:
+    transform 0.25s var(--ease-smooth),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.image-frame:hover {
+  transform: translateY(-2px);
+  border-color: rgba(214, 236, 255, 0.48);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 38px rgba(130, 210, 255, 0.22);
+}
+
+.image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+}
+
+.image-frame img.is-pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.image-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.image-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 236, 255, 0.28);
+  background: rgba(9, 17, 34, 0.68);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.download-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(230, 245, 255, 0.62);
+  background: rgba(62, 232, 181, 0.16);
+}
+
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 236, 255, 0.24);
+  background: rgba(9, 17, 34, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ghost-btn:hover {
+  color: var(--text-primary);
+  border-color: rgba(214, 236, 255, 0.52);
+}
+
+/* ============================================================================
+   LIGHTBOX (IMAGEN AMPLIADA AL HACER CLIC)
+   ============================================================================ */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 7, 18, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lightbox-card {
+  position: relative;
+  width: auto;
+  max-width: min(92vw, 960px);
+  max-height: 90vh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 236, 255, 0.28);
+  background: rgba(8, 15, 30, 0.82);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(214, 236, 255, 0.6);
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: calc(90vh - 88px);
+  object-fit: contain;
+  border-radius: 12px;
+  background: rgba(4, 8, 18, 0.72);
+  display: block;
+}
+
+.lightbox-img.is-pixelated {
+  width: min(72vw, 420px);
+  height: min(72vw, 420px);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+/* ============================================================================
+   ANIMACIONES Y RESPONSIVE
+   ============================================================================ */
+
+@keyframes aurora-drift-1 {
+  0% {
+    transform: translate(-4%, 0) scale(1, 1);
+  }
+  100% {
+    transform: translate(6%, 4%) scale(1.08, 0.94);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  0% {
+    transform: translate(4%, 2%) scale(1.04, 0.95);
+  }
+  100% {
+    transform: translate(-5%, -2%) scale(0.96, 1.08);
+  }
+}
+
+@keyframes aurora-drift-3 {
+  0% {
+    transform: translate(-2%, 3%) rotate(-2deg);
+  }
+  100% {
+    transform: translate(3%, -2%) rotate(2deg);
+  }
+}
+
+@keyframes bulb-twinkle {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 720px) {
+  .images-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-actions {
+    justify-content: center;
+  }
+
+  .window-frame {
+    border-width: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

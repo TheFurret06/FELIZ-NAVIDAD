@@ -1,0 +1,7 @@
+# Ignorar el video pesado local (se alojará en GitHub Releases)
+assets/video/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini

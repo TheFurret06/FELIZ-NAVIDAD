@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feliz Navidad ❄</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Cielo nocturno + Auroras boreales arriba -->
+    <div class="winter-sky" aria-hidden="true">
+      <div class="aurora aurora-1"></div>
+      <div class="aurora aurora-2"></div>
+      <div class="aurora aurora-3"></div>
+    </div>
+
+    <!-- Estrellas sutiles y nieve cayendo -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Guirnalda de foquitos de Navidad en la parte superior -->
+    <header id="fairy-lights" class="fairy-lights" aria-hidden="true"></header>
+
+    <!-- Marco sutil de ventana navideña con escarcha -->
+    <div class="window-frame" aria-hidden="true">
+      <div class="window-mullion window-mullion-v"></div>
+      <div class="window-mullion window-mullion-h"></div>
+    </div>
+
+    <!-- Nieve acumulada en la parte inferior -->
+    <div class="snow-ground" aria-hidden="true">
+      <svg
+        class="snow-hills"
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+      >
+        <path
+          class="snow-hill-back"
+          d="M0,92 C220,38 410,118 690,74 C960,32 1190,108 1440,62 L1440,160 L0,160 Z"
+        />
+        <path
+          class="snow-hill-front"
+          d="M0,112 C190,76 420,136 740,98 C1040,62 1260,126 1440,94 L1440,160 L0,160 Z"
+        />
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         PANTALLA 1: SOLO EL VIDEO ENFRENTE DE TODO + BOTÓN "SIGUIENTE"
+    ===================================================================== -->
+    <main id="video-stage" class="stage stage-video">
+      <div class="video-shell">
+        <div class="glass-frame video-frame">
+          <video
+            id="main-video"
+            class="main-video is-hidden"
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
+
+          <!-- Placeholder temporal mientras agregas el video -->
+          <div id="video-placeholder" class="media-placeholder video-placeholder">
+            <span class="placeholder-icon" aria-hidden="true">🎬</span>
+            <p class="placeholder-title">Aquí irá el video principal</p>
+            <p class="placeholder-path">assets/video/navidad.mp4</p>
+          </div>
+        </div>
+
+        <button id="next-btn" class="festive-btn" type="button">
+          <span id="next-btn-text">Siguiente</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         PANTALLA 2: LAS DOS IMÁGENES
+    ===================================================================== -->
+    <section
+      id="gallery-stage"
+      class="stage stage-gallery is-hidden"
+      aria-label="Imágenes"
+      aria-hidden="true"
+    >
+      <div class="gallery-shell">
+        <div class="gallery-actions">
+          <button id="download-all-btn" class="festive-btn" type="button">
+            <span aria-hidden="true">⬇</span>
+            <span>Descargar todas</span>
+          </button>
+
+          <button id="back-btn" class="ghost-btn" type="button">
+            <span aria-hidden="true">←</span>
+            <span>Volver al video</span>
+          </button>
+        </div>
+
+        <div id="images-grid" class="images-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LIGHTBOX PARA VER IMAGEN EN GRANDE AL HACER CLIC
+    ===================================================================== -->
+    <div
+      id="lightbox"
+      class="lightbox is-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Vista ampliada de imagen"
+      aria-hidden="true"
+    >
+      <div class="lightbox-card glass-frame">
+        <button
+          id="lightbox-close-btn"
+          class="lightbox-close"
+          type="button"
+          aria-label="Cerrar imagen"
+        >
+          ✕
+        </button>
+
+        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+
+        <div class="lightbox-footer">
+          <span id="lightbox-label" class="image-label"></span>
+          <a id="lightbox-download" class="download-btn" href="#" download>
+            <span aria-hidden="true">⬇</span>
+            <span>Descargar</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
