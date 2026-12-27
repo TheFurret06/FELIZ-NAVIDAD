@@ -9,7 +9,7 @@ window.CHRISTMAS_CONFIG = {
 
   // 1. VIDEO INICIAL (aparece enfrente de todo al entrar)
   video: {
-    src: "assets/video/navidad.mp4",
+    src: "https://github.com/TheFurret06/FELIZ-NAVIDAD/releases/download/v1.0/Sequence.01.mp4",
     endTimeSeconds: 11 * 60 + 9, // Se detiene automáticamente en 11:09
     nextButtonText: "Siguiente",
   },
